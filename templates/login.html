@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🌳 植树问题 · 登录</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='login.css') }}">
+    <!-- 引入 Font Awesome 图标库 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="login-container">
+        <!-- 主卡片 -->
+        <div class="login-card">
+            <!-- 顶部装饰插画 -->
+            <div class="login-header">
+                <div class="tree-decoration">
+                    <span class="tree-icon">🌳</span>
+                    <span class="book-icon">📚</span>
+                    <span class="tree-icon">🌱</span>
+                </div>
+                <h1 class="main-title">小学数学植树问题<br><span class="sub-title-text">AI 苏格拉底助教</span></h1>
+                <p class="welcome-text">✨ 和树老师一起探索数学森林 ✨</p>
+            </div>
+
+            <!-- 登录表单 -->
+            <form id="loginForm" class="login-form" autocomplete="off">
+                <!-- 学校 -->
+                <div class="form-group">
+                    <label for="school"><i class="fas fa-school"></i> 你的学校</label>
+                    <input type="text" id="school" placeholder="例如：阳光小学" maxlength="20">
+                    <span class="error-hint" id="schoolError"></span>
+                </div>
+
+                <!-- 班级 -->
+                <div class="form-group">
+                    <label for="class"><i class="fas fa-users"></i> 你的班级</label>
+                    <input type="text" id="class" placeholder="例如：五年级1班" maxlength="20">
+                    <span class="error-hint" id="classError"></span>
+                </div>
+
+                <!-- 姓名 -->
+                <div class="form-group">
+                    <label for="name"><i class="fas fa-user"></i> 你的姓名</label>
+                    <input type="text" id="name" placeholder="请输入你的名字" maxlength="10">
+                    <span class="error-hint" id="nameError"></span>
+                </div>
+
+                <!-- 学号 -->
+                <div class="form-group">
+                    <label for="studentId"><i class="fas fa-id-card"></i> 你的学号</label>
+                    <input type="text" id="studentId" placeholder="6位数字，例如：202401" maxlength="6">
+                    <span class="error-hint" id="studentIdError"></span>
+                </div>
+
+                <!-- 底部提示 -->
+                <p class="hint-text">
+                    📝 填写完整信息之后才能和我们的 agent 教师对话呦～
+                </p>
+
+                <!-- 开始对话按钮 -->
+                <button type="submit" class="btn-start" id="loginBtn">
+                    <i class="fas fa-rocket"></i> 开始对话
+                </button>
+            </form>
+
+            <!-- 底部版权 -->
+            <div class="login-footer">
+                🌱 每一次思考，都是成长的一步
+            </div>
+        </div>
+    </div>
+
+    <!-- 引入 JS -->
+    <script src="{{ url_for('static', filename='login.js') }}"></script>
+</body>
+</html>

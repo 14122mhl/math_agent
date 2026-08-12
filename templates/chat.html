@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🌳 植树问题 · AI 助教</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='chat.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="chat-app">
+        <!-- ============================================================
+        左侧边栏
+        ============================================================ -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <div class="logo-area">
+                    <span class="logo-icon">🌳</span>
+                    <span class="logo-text">植树AI</span>
+                </div>
+            </div>
+
+            <!-- 开启新对话按钮 -->
+            <button class="btn-new-chat" id="newChatBtn">
+                <i class="fas fa-plus-circle"></i> 开启新对话
+            </button>
+
+            <!-- 历史对话列表 -->
+            <div class="history-list" id="historyList">
+                <div class="history-empty">
+                    <i class="fas fa-comment-dots"></i>
+                    <p>暂无历史对话</p>
+                </div>
+            </div>
+
+            <!-- 底部：学生信息 -->
+            <div class="sidebar-footer">
+                <div class="user-info-display">
+                    <span class="user-avatar-small">🌱</span>
+                    <span class="user-name-display" id="userNameDisplay">{{ name }}</span>
+                </div>
+                <div class="user-detail-display">
+                    <span>{{ school }} · {{ cls }}</span>
+                    <span class="user-id">#{{ student_id }}</span>
+                </div>
+            </div>
+        </aside>
+
+        <!-- ============================================================
+        主对话区域
+        ============================================================ -->
+        <main class="chat-main">
+            <!-- 顶部工具栏 -->
+            <div class="chat-header">
+                <div class="mode-selector">
+                    <span class="mode-label">使用</span>
+                    <button class="mode-btn active" data-mode="quick">快速模式</button>
+                    <button class="mode-btn disabled" data-mode="expert" disabled>专家模式</button>
+                    <button class="mode-btn disabled" data-mode="vision" disabled>识图模式</button>
+                    <span class="mode-label">开始对话</span>
+                </div>
+                <div class="chat-header-right">
+                    <span class="topic-badge" id="topicBadge">🌳 植树问题</span>
+                </div>
+            </div>
+
+            <!-- 消息展示区 -->
+            <div class="messages-container" id="messagesContainer">
+                <div class="messages-area" id="messagesArea">
+                    <!-- AI 欢迎消息 -->
+                    <div class="message ai-message">
+                        <div class="message-avatar">🌳</div>
+                        <div class="message-bubble">
+                            <p>你好呀！我是树老师 🌱</p>
+                            <p>你有什么不会的植树问题吗？告诉老师，我们一起解决！</p>
+                            <p class="message-hint">💡 你可以直接发题目，也可以说"我不会做植树问题"</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 输入区域 -->
+            <div class="input-area">
+                <div class="input-toolbar">
+                    <button class="toolbar-btn" title="深度思考" id="deepThinkBtn">
+                        <i class="fas fa-brain"></i> 深度思考
+                    </button>
+                    <button class="toolbar-btn" title="智能搜索" id="searchBtn">
+                        <i class="fas fa-search"></i> 智能搜索
+                    </button>
+                </div>
+                <div class="input-row">
+                    <input type="text" class="chat-input" id="chatInput" 
+                           placeholder="给植树 AI 助教发送题目或问题" 
+                           autocomplete="off">
+                    <button class="btn-send" id="sendBtn">
+                        <i class="fas fa-paper-plane"></i>
+                    </button>
+                </div>
+                <div class="input-hint">
+                    <span>💡 支持文字输入，AI 会引导你思考</span>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- 学生信息（用于 JS） -->
+    <script>
+        window.studentInfo = {
+            name: "{{ name }}",
+            school: "{{ school }}",
+            cls: "{{ cls }}",
+            student_id: "{{ student_id }}"
+        };
+    </script>
+    <script src="{{ url_for('static', filename='chat.js') }}"></script>
+</body>
+</html>
